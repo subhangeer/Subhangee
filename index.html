@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subhangee Rout · Portfolio · Freelance AI, CRM and Research Consultant</title>
+<meta name="description" content="Portfolio and CV of Subhangee Rout: freelance consultant for AI workflow automation, CRM and sales operations, market research and project delivery. UK based, remote friendly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --paper:#FBFAF7;
+  --paper-2:#F4F1EF;
+  --ink:#27212F;
+  --ink-soft:#5C5464;
+  --berry:#B2246C;
+  --berry-deep:#8C1A55;
+  --berry-tint:#F7E6EF;
+  --mauve:#EFE8EF;
+  --marigold:#E9A13B;
+  --marigold-tint:#FBEFDC;
+  --line:#E3DDE3;
+  --card:#FFFFFF;
+
+  --font-display:"Bricolage Grotesque", sans-serif;
+  --font-body:"Public Sans", sans-serif;
+  --font-mono:"Spline Sans Mono", monospace;
+
+  --max:1120px;
+  --radius:16px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16.5px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+::selection{background:var(--berry);color:#fff;}
+
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;letter-spacing:-0.015em;}
+a{color:inherit;}
+img{max-width:100%;display:block;}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:12.5px;
+  font-weight:500;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--berry);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:22px;height:2px;
+  background:var(--berry);
+  display:inline-block;
+}
+
+.section{padding:96px 0;}
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(30px,4.4vw,44px);font-weight:700;margin:14px 0 16px;}
+.section-head p{color:var(--ink-soft);font-size:17.5px;}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15.5px;
+  padding:14px 26px;
+  border-radius:999px;
+  text-decoration:none;
+  border:1.5px solid var(--ink);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  cursor:pointer;
+}
+.btn-primary{
+  background:var(--berry);
+  border-color:var(--berry);
+  color:#fff;
+  box-shadow:4px 4px 0 rgba(39,33,47,0.9);
+}
+.btn-primary:hover{background:var(--berry-deep);border-color:var(--berry-deep);transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(39,33,47,0.9);}
+.btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(39,33,47,0.9);}
+.btn-ghost{background:transparent;color:var(--ink);}
+.btn-ghost:hover{background:var(--ink);color:var(--paper);}
+a:focus-visible,button:focus-visible{outline:2.5px solid var(--berry);outline-offset:3px;border-radius:6px;}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(251,250,247,0.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;
+}
+.brand{
+  font-family:var(--font-display);
+  font-weight:800;font-size:18px;
+  text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--berry);display:inline-block;}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{
+  text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink-soft);
+  transition:color .15s ease;
+}
+.nav-links a:hover{color:var(--berry);}
+.nav-cta{
+  font-size:14px;padding:9px 18px;
+  box-shadow:3px 3px 0 rgba(39,33,47,0.9);
+}
+@media (max-width:820px){.nav-links li:not(.nav-cta-li){display:none;}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{padding:88px 0 100px;overflow:hidden;}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:56px;
+  align-items:center;
+}
+.hero h1{
+  font-size:clamp(40px,6vw,66px);
+  font-weight:800;
+  margin:20px 0 22px;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--berry);
+  position:relative;
+  white-space:nowrap;
+}
+.hero h1 em::after{
+  content:"";
+  position:absolute;left:0;right:0;bottom:4px;
+  height:10px;
+  background:var(--marigold-tint);
+  z-index:-1;
+  border-radius:3px;
+}
+.hero-sub{color:var(--ink-soft);font-size:18.5px;max-width:520px;margin-bottom:32px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px;}
+.hero-note{
+  font-family:var(--font-mono);font-size:13px;color:var(--ink-soft);
+  display:flex;align-items:center;gap:9px;
+}
+.pulse{
+  width:9px;height:9px;border-radius:50%;background:#3AA35C;
+  box-shadow:0 0 0 0 rgba(58,163,92,.5);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(58,163,92,.45);}
+  70%{box-shadow:0 0 0 9px rgba(58,163,92,0);}
+  100%{box-shadow:0 0 0 0 rgba(58,163,92,0);}
+}
+
+/* Hero load-in */
+.rise{opacity:0;transform:translateY(22px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+.rise.d1{animation-delay:.05s;}
+.rise.d2{animation-delay:.15s;}
+.rise.d3{animation-delay:.25s;}
+.rise.d4{animation-delay:.35s;}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+/* ============================================================
+   SCOPE CARD (signature element)
+   ============================================================ */
+.card-stage{display:flex;flex-direction:column;align-items:center;gap:18px;}
+.scope-card{
+  width:100%;max-width:400px;
+  background:var(--card);
+  border:1.5px solid var(--ink);
+  border-radius:14px;
+  padding:26px 26px 22px;
+  transform:rotate(2deg);
+  box-shadow:10px 10px 0 var(--berry-tint), 10px 10px 0 1.5px var(--berry);
+  opacity:0;
+  animation:cardIn .8s cubic-bezier(.2,.7,.2,1) .3s forwards;
+}
+@keyframes cardIn{
+  from{opacity:0;transform:rotate(6deg) translateY(30px);}
+  to{opacity:1;transform:rotate(2deg) translateY(0);}
+}
+.scope-top{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1.5px dashed var(--line);
+  padding-bottom:14px;margin-bottom:16px;
+}
+.scope-id{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;color:var(--ink-soft);}
+.scope-status{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:var(--marigold);color:var(--ink);
+  padding:5px 11px;border-radius:999px;
+}
+.scope-title{font-family:var(--font-display);font-weight:700;font-size:21px;margin-bottom:4px;}
+.scope-client{font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;}
+.scope-items{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:20px;}
+.scope-items li{
+  display:flex;align-items:center;gap:12px;
+  font-size:14.5px;font-weight:500;
+}
+.tick{
+  width:20px;height:20px;flex:none;
+  border:1.5px solid var(--ink);
+  border-radius:6px;
+  background:var(--marigold);
+  display:grid;place-items:center;
+  font-size:12px;font-weight:800;color:var(--ink);
+  opacity:0;transform:scale(.4);
+  animation:tickIn .35s cubic-bezier(.3,1.4,.5,1) forwards;
+}
+.scope-items li:nth-child(1) .tick{animation-delay:.9s;}
+.scope-items li:nth-child(2) .tick{animation-delay:1.15s;}
+.scope-items li:nth-child(3) .tick{animation-delay:1.4s;}
+.scope-items li:nth-child(4) .tick{animation-delay:1.65s;}
+@keyframes tickIn{to{opacity:1;transform:scale(1);}}
+.scope-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1.5px dashed var(--line);
+  padding-top:14px;
+}
+.scope-meta{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.barcode{
+  width:86px;height:30px;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px);
+  border-radius:2px;
+}
+.card-caption{
+  font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);
+  text-align:center;
+}
+
+/* ============================================================
+   CREDENTIAL STRIP
+   ============================================================ */
+.strip{
+  border-top:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+  background:var(--mauve);
+  padding:20px 0;
+}
+.strip-inner{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:14px 40px;
+}
+.strip-item{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  letter-spacing:.05em;
+  display:flex;align-items:center;gap:10px;
+  color:var(--ink);
+}
+.strip-item::before{content:"✦";color:var(--berry);font-size:11px;}
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+}
+.service{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--radius);
+  padding:32px 30px 28px;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.service:hover{
+  transform:translateY(-4px);
+  border-color:var(--ink);
+  box-shadow:7px 7px 0 var(--mauve);
+}
+.service-tag{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.13em;
+  color:var(--berry);
+  background:var(--berry-tint);
+  padding:5px 12px;border-radius:999px;
+  display:inline-block;margin-bottom:18px;
+}
+.service h3{font-size:22px;font-weight:700;margin-bottom:10px;}
+.service p{color:var(--ink-soft);font-size:15.5px;margin-bottom:16px;}
+.service-proof{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:14px;font-weight:500;
+  border-top:1px dashed var(--line);
+  padding-top:14px;
+}
+.service-proof span:first-child{color:var(--marigold);font-weight:800;flex:none;}
+
+/* ============================================================
+   PROCESS
+   ============================================================ */
+#process{background:var(--ink);color:var(--paper);}
+#process .section-head p{color:#B8B0C0;}
+#process .eyebrow{color:var(--marigold);}
+#process .eyebrow::before{background:var(--marigold);}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.step{
+  border:1.5px solid #463F52;
+  border-radius:var(--radius);
+  padding:30px 28px;
+  position:relative;
+  background:#2E2838;
+}
+.step-num{
+  font-family:var(--font-display);
+  font-size:52px;font-weight:800;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--marigold);
+  line-height:1;margin-bottom:18px;display:block;
+}
+.step h3{font-size:20px;margin-bottom:10px;}
+.step p{color:#B8B0C0;font-size:15px;}
+.step strong{color:var(--paper);font-weight:600;}
+
+/* ============================================================
+   SELECTED WORK
+   ============================================================ */
+#work{background:var(--paper-2);}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.work-card{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px 28px;
+  display:flex;flex-direction:column;
+  transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.work-card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:7px 7px 0 var(--mauve);}
+.work-featured{
+  grid-column:1 / -1;
+  border:1.5px solid var(--ink);
+  box-shadow:9px 9px 0 var(--berry-tint), 9px 9px 0 1.5px var(--berry);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;
+}
+.work-featured:hover{transform:none;}
+.work-title{font-family:var(--font-display);font-size:21px;font-weight:700;margin-bottom:4px;}
+.work-org{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+.work-card>div>p:last-of-type,.work-card>p{color:var(--ink-soft);font-size:15px;}
+.work-desc{color:var(--ink-soft);font-size:15px;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:16px;border-top:1px dashed var(--line);}
+.chip{
+  font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.05em;
+  background:var(--marigold-tint);border:1px solid var(--marigold);color:var(--ink);
+  padding:5px 11px;border-radius:999px;
+}
+.result-panel{background:var(--mauve);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:13px;}
+.result-panel .r{display:flex;gap:10px;font-size:14.5px;font-weight:600;align-items:flex-start;}
+.result-panel .r::before{content:"✦";color:var(--berry);flex:none;}
+
+/* ============================================================
+   EXPERIENCE + EDUCATION
+   ============================================================ */
+.section-head.tight{margin-bottom:0;}
+.xp-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px;}
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+.xp-col-title{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--berry);
+  margin-bottom:28px;display:flex;align-items:center;gap:14px;
+}
+.xp-col-title::after{content:"";height:1.5px;background:var(--line);flex:1;}
+.xp-item{position:relative;padding:0 0 32px 28px;border-left:1.5px solid var(--line);}
+.xp-item:last-child{padding-bottom:4px;}
+.xp-item::before{
+  content:"";position:absolute;left:-7px;top:5px;
+  width:12px;height:12px;border-radius:50%;
+  background:var(--marigold);border:1.5px solid var(--ink);
+}
+.xp-date{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.06em;display:block;margin-bottom:6px;}
+.xp-role{font-family:var(--font-display);font-weight:700;font-size:18.5px;}
+.xp-org{font-size:14px;color:var(--berry);font-weight:600;margin:2px 0 8px;}
+.xp-item>p:last-child{font-size:14.5px;color:var(--ink-soft);}
+#about{background:var(--paper-2);}
+
+@media (max-width:960px){
+  .work-grid{grid-template-columns:1fr;}
+  .work-featured{grid-template-columns:1fr;gap:24px;}
+  .xp-grid{grid-template-columns:1fr;gap:48px;}
+}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{
+  display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;
+}
+.portrait{
+  aspect-ratio:4/4.6;
+  border-radius:var(--radius);
+  border:1.5px solid var(--ink);
+  background:linear-gradient(150deg,var(--berry-tint),var(--mauve) 55%,var(--marigold-tint));
+  box-shadow:10px 10px 0 var(--mauve);
+  display:grid;place-items:center;
+  overflow:hidden;
+}
+.portrait img{width:100%;height:100%;object-fit:cover;}
+.monogram{
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(64px,8vw,96px);color:var(--berry);
+  letter-spacing:-0.03em;
+}
+.about-copy h2{font-size:clamp(28px,3.8vw,38px);margin:14px 0 18px;}
+.about-copy p{color:var(--ink-soft);margin-bottom:16px;}
+.tools-line{
+  font-family:var(--font-mono);font-size:13px;color:var(--ink);
+  border-top:1px dashed var(--line);padding-top:18px;margin-top:22px;
+  line-height:1.9;
+}
+.tools-line strong{color:var(--berry);font-weight:600;letter-spacing:.08em;}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+#contact{background:var(--ink);color:var(--paper);}
+.contact-inner{text-align:center;max-width:660px;margin:0 auto;}
+#contact .eyebrow{color:var(--marigold);justify-content:center;}
+#contact .eyebrow::before{background:var(--marigold);}
+.contact-inner h2{font-size:clamp(34px,5vw,52px);font-weight:800;margin:18px 0 18px;}
+.contact-inner>p{color:#B8B0C0;font-size:17.5px;margin-bottom:34px;}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:30px;}
+#contact .btn-ghost{border-color:var(--paper);color:var(--paper);}
+#contact .btn-ghost:hover{background:var(--paper);color:var(--ink);}
+.contact-meta{
+  font-family:var(--font-mono);font-size:13.5px;color:#B8B0C0;
+  display:flex;gap:26px;justify-content:center;flex-wrap:wrap;
+}
+.contact-meta a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--marigold);padding-bottom:1px;}
+.contact-meta a:hover{color:var(--marigold);}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{padding:26px 0;border-top:1px solid var(--line);}
+.foot-inner{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:48px;}
+  .card-stage{order:2;}
+  .steps{grid-template-columns:1fr;}
+  .tiers{grid-template-columns:1fr;max-width:480px;margin:0 auto;}
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .portrait{max-width:340px;}
+  .section{padding:76px 0;}
+}
+@media (max-width:720px){
+  .services-grid{grid-template-columns:1fr;}
+  .hero{padding:60px 0 76px;}
+  .scope-card{transform:rotate(1deg);}
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+  .rise,.scope-card,.tick,.reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand"><span class="brand-dot"></span>Subhangee Rout</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="nav-cta-li"><a class="btn btn-primary nav-cta" href="mailto:subhangeer20@gmail.com?subject=Discovery%20call">Book a call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow rise d1">Freelance consultant · UK based · Remote friendly</p>
+      <h1 class="rise d2">Systems that run <em>without the chasing.</em></h1>
+      <p class="hero-sub rise d3">AI workflow automation, CRM and sales operations, market research and project delivery for small teams. Scoped in days, priced upfront, documented at handover.</p>
+      <div class="hero-ctas rise d4">
+        <a class="btn btn-primary" href="mailto:subhangeer20@gmail.com?subject=Discovery%20call">Book a free discovery call</a>
+        <a class="btn btn-ghost" href="#services">See what I do</a>
+      </div>
+      <p class="hero-note rise d4"><span class="pulse"></span>Currently available for new projects</p>
+    </div>
+
+    <!-- Signature element: an example scope card -->
+    <div class="card-stage">
+      <div class="scope-card" aria-label="Example project scope card">
+        <div class="scope-top">
+          <span class="scope-id">SPRINT · SR-2026-014</span>
+          <span class="scope-status">Shipped</span>
+        </div>
+        <p class="scope-title">CRM cleanup + reporting automation</p>
+        <p class="scope-client">Lifestyle brand · London</p>
+        <ul class="scope-items">
+          <li><span class="tick">✓</span>Pipeline audited and deduplicated</li>
+          <li><span class="tick">✓</span>3 dashboards built in HubSpot</li>
+          <li><span class="tick">✓</span>Weekly report fully automated</li>
+          <li><span class="tick">✓</span>Handover doc + walkthrough call</li>
+        </ul>
+        <div class="scope-bottom">
+          <p class="scope-meta">10 days · fixed price<br>no surprises</p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="card-caption">An example sprint. Every job gets a scope card like this.</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CREDENTIAL STRIP ============ -->
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span class="strip-item">MSc Management, Cranfield University</span>
+    <span class="strip-item">Lean Six Sigma Green Belt</span>
+    <span class="strip-item">PMI · Generative AI for Project Managers</span>
+    <span class="strip-item">Most Digitally Innovative · Valencia x Levy Challenge</span>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Services</p>
+      <h2>What I take off your plate</h2>
+      <p>Four things I do well, priced as fixed-scope work. If your problem sits across two of them, even better.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service reveal">
+        <span class="service-tag">Automation</span>
+        <h3>AI and workflow automation</h3>
+        <p>Repeat tasks turned into flows that run themselves. Meeting notes that become task lists, reports that build themselves, handoffs that never get dropped.</p>
+        <p class="service-proof"><span>✓</span><span>PMI certified in applying generative AI to project delivery.</span></p>
+      </div>
+      <div class="service reveal">
+        <span class="service-tag">Sales ops</span>
+        <h3>CRM setup and sales operations</h3>
+        <p>Clean pipelines, dashboards your team actually reads, and CRM data you can trust. HubSpot and Salesforce, from first audit to final handover.</p>
+        <p class="service-proof"><span>✓</span><span>Led the team with the highest average ticket size company-wide, on dashboards I built myself.</span></p>
+      </div>
+      <div class="service reveal">
+        <span class="service-tag">Research</span>
+        <h3>Market research and insight</h3>
+        <p>Reviews, surveys and competitor benchmarks turned into decisions. Clear personas, honest findings, and recommendations you can act on Monday.</p>
+        <p class="service-proof"><span>✓</span><span>Condensed 460 reviews and a 32-person survey into 3 personas and 2 product concepts for Levy UK.</span></p>
+      </div>
+      <div class="service reveal">
+        <span class="service-tag">Delivery</span>
+        <h3>Project and campaign coordination</h3>
+        <p>End to end delivery across clients, creators and internal teams. Briefs diagnosed, timelines held, stakeholders kept calm and informed.</p>
+        <p class="service-proof"><span>✓</span><span>Ran 2 client accounts end to end at a London agency, including a 5-founder multi-platform campaign.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECTED WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2>Proof, not promises</h2>
+      <p>A few projects that show how I think and what actually gets delivered.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card work-featured reveal">
+        <div>
+          <span class="service-tag">Consulting</span>
+          <p class="work-title">Guest engagement strategy for Levy UK and Ireland</p>
+          <p class="work-org">Valencia x Levy Consulting Challenge · 2025</p>
+          <p class="work-desc">A next generation engagement strategy for the 21 to 30 demographic: meta-analysis of 460 Google reviews, a 32-person survey and benchmarking against four competitors, distilled into three personas and two product concepts with a phased £580K to £890K roadmap.</p>
+        </div>
+        <div class="result-panel">
+          <p class="r">2nd Runner-Up across all competing teams</p>
+          <p class="r">Most Digitally Innovative award</p>
+          <p class="r">Full KPI and risk framework delivered</p>
+        </div>
+      </div>
+      <div class="work-card reveal">
+        <span class="service-tag">Campaign delivery</span>
+        <p class="work-title">South Asian Heritage Month campaign</p>
+        <p class="work-org">Zero Filter Agency · Naked Laundry</p>
+        <p class="work-desc">Diagnosed the client brief and designed a multi-platform content strategy across 5 brand founders, coordinating creators, client and internal teams end to end.</p>
+        <div class="chips"><span class="chip">5 founders</span><span class="chip">Multi-platform</span><span class="chip">On time</span></div>
+      </div>
+      <div class="work-card reveal">
+        <span class="service-tag">Sales ops</span>
+        <p class="work-title">CRM dashboards that changed the strategy</p>
+        <p class="work-org">MyCaptain · HubSpot + Salesforce</p>
+        <p class="work-desc">Designed performance dashboards from raw CRM data, then restructured the team's outreach around what the numbers showed.</p>
+        <div class="chips"><span class="chip">Highest ATS company-wide</span><span class="chip">+10% acquisition</span></div>
+      </div>
+      <div class="work-card reveal">
+        <span class="service-tag">Strategy</span>
+        <p class="work-title">TSMC competitive positioning analysis</p>
+        <p class="work-org">Cranfield University · Group project</p>
+        <p class="work-desc">Applied Porter's Five Forces, SWOT, Blue Ocean and scenario planning to map TSMC's position in global semiconductor markets, presenting growth levers to faculty.</p>
+        <div class="chips"><span class="chip">4 frameworks</span><span class="chip">Whitespace mapping</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, no mystery</h2>
+      <p>Every engagement follows the same path, whatever the size.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">1</span>
+        <h3>Discovery call</h3>
+        <p><strong>30 minutes, free.</strong> You describe what is eating your time. I ask questions and tell you honestly whether I can fix it, and roughly what it would take.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">2</span>
+        <h3>Fixed-scope proposal</h3>
+        <p><strong>One page.</strong> Deliverables, timeline and price, agreed before any work starts. No hourly billing, no scope creep, no surprises on the invoice.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">3</span>
+        <h3>Delivery and handover</h3>
+        <p><strong>Build, review, adjust.</strong> Everything ships with documentation and a walkthrough, so it keeps working long after I have logged off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE + EDUCATION ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="xp-head-row reveal">
+      <div class="section-head tight">
+        <p class="eyebrow">Background</p>
+        <h2>The CV, at a glance</h2>
+      </div>
+      <!-- CV DOWNLOAD: keep "Subhangee-Rout-CV.pdf" in the same folder as this file -->
+      <a class="btn btn-primary" href="Subhangee-Rout-CV.pdf" download>Download CV (PDF)</a>
+    </div>
+    <div class="xp-grid">
+      <div>
+        <p class="xp-col-title">Roles</p>
+        <div class="xp-item reveal">
+          <span class="xp-date">Jun 2025 to Aug 2025</span>
+          <p class="xp-role">Junior Account Manager and Project Coordinator</p>
+          <p class="xp-org">Zero Filter Agency · London</p>
+          <p>Ran 2 client accounts end to end at a digital marketing agency, from brief diagnosis to weekly performance reporting.</p>
+        </div>
+        <div class="xp-item reveal">
+          <span class="xp-date">Mar 2021 to May 2023</span>
+          <p class="xp-role">Inside Sales Executive to Team Leader</p>
+          <p class="xp-org">MyCaptain · Bengaluru</p>
+          <p>Promoted twice in two years. Led the sales team to the highest average ticket size company-wide and a 10% lift in user acquisition.</p>
+        </div>
+        <div class="xp-item reveal">
+          <span class="xp-date">Apr 2020 to Jun 2020</span>
+          <p class="xp-role">Sales and Marketing Intern</p>
+          <p class="xp-org">HighRadius · Bhubaneswar</p>
+          <p>Foundations in B2B SaaS: account-based marketing and the order-to-cash cycle.</p>
+        </div>
+      </div>
+      <div>
+        <p class="xp-col-title">Education</p>
+        <div class="xp-item reveal">
+          <span class="xp-date">2024 to 2025</span>
+          <p class="xp-role">MSc Management</p>
+          <p class="xp-org">Cranfield University · UK</p>
+          <p>Thesis on optimising financial performance in digital marketing agencies. Consulting Club member.</p>
+        </div>
+        <div class="xp-item reveal">
+          <span class="xp-date">2017 to 2021</span>
+          <p class="xp-role">BEng Civil Engineering</p>
+          <p class="xp-org">KIIT University · India</p>
+          <p>9.02/10 CGPA. Research published in the European Transportation Journal and presented at an ASCE international conference.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="portrait reveal">
+      <!-- OPTIONAL PHOTO: replace the span below with
+           <img src="your-photo.jpg" alt="Subhangee Rout"> -->
+      <span class="monogram">SR</span>
+    </div>
+    <div class="about-copy reveal">
+      <p class="eyebrow">About</p>
+      <h2>Behind the work</h2>
+      <p>I am Subhangee Rout, an MSc Management graduate from Cranfield University with a sales and operations background across EdTech and agency work. I have led sales teams, rebuilt reporting from scratch, and turned messy processes into systems people actually follow.</p>
+      <p>In 2025 my team placed 2nd Runner-Up in the Valencia x Levy Consulting Challenge and took the award for the most innovative use of digital tools. I like small teams, clear scopes and results you can point at.</p>
+      <p class="tools-line"><strong>TOOLKIT →</strong> HubSpot · Salesforce · Advanced Excel · Microsoft Planner · Claude and other Gen AI tools · Lean Six Sigma</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="wrap contact-inner">
+    <p class="eyebrow">Contact</p>
+    <h2 class="reveal">Tell me what is eating your week.</h2>
+    <p class="reveal">A 30 minute call costs nothing, and you will leave with a clearer picture either way. I reply within one working day.</p>
+    <div class="contact-actions reveal">
+      <a class="btn btn-primary" href="mailto:subhangeer20@gmail.com?subject=Discovery%20call">Email me</a>
+      <!-- ADD YOUR LINKEDIN URL below, replacing the # -->
+      <a class="btn btn-ghost" href="#" rel="noopener">Connect on LinkedIn</a>
+    </div>
+    <div class="contact-meta reveal">
+      <span><a href="mailto:subhangeer20@gmail.com">subhangeer20@gmail.com</a></span>
+      <span><a href="tel:+447587676585">07587 676585</a></span>
+      <span>United Kingdom · Remote</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-inner">
+    <span>© <span id="year"></span> Subhangee Rout</span>
+    <span>Scoped in days · Priced upfront · Documented at handover</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
